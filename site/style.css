@@ -59,15 +59,16 @@ button, summary, .chip { cursor: pointer; }
 /* Header */
 #header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.75rem 0; }
 .logo { font-size: clamp(1.35rem, 5.6vw, 2.5rem); line-height: 1; }
-.logo > span { display: flex; }
-.logo > span > span {
+.logo a { display: block; text-decoration: none; border-radius: 0.2em; }
+.logo a > span { display: flex; }
+.logo a > span > span {
   background: var(--suit); color: var(--suit-ink);
   border: 0.09em solid #fff; border-radius: 0.2em;
   padding: 0.28em 0.2em; min-width: 1.12em; text-align: center;
   margin-right: -0.08em; box-shadow: 0 0.08em 0.2em #0004;
   transform: rotate(-5deg);
 }
-.logo > span > span:nth-child(even) { transform: rotate(4deg) translateY(0.12em); }
+.logo a > span > span:nth-child(even) { transform: rotate(4deg) translateY(0.12em); }
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .link {
   background: none; border: 0; border-radius: 99px; padding: 0.55rem 0.9rem;
@@ -136,7 +137,9 @@ summary { padding: 0.85rem 1.15rem; font-weight: 600; }
 .round .pts { font-variant-numeric: tabular-nums; }
 .round .delta { text-align: right; }
 .how { background: var(--surface); border: 0; border-radius: 1.25rem; margin-top: 1.5rem; }
-.how p { padding: 0 1.15rem 1.15rem; max-width: 68ch; }
+.how-text { display: grid; gap: 0.85rem; padding: 0 1.15rem 1.25rem; max-width: 68ch; }
+.how-text ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+.how-text li::marker { color: var(--red); }
 
 /* Player dialog */
 dialog {

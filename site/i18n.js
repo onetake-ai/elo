@@ -21,7 +21,20 @@ export const dictionaries = {
     recent: "Dernières parties",
     more: "Voir plus",
     howTitle: "Comment ça marche ?",
-    how: "Tout le monde démarre à 1000 dans chaque jeu. Une partie compte comme une série de duels entre tous les joueurs présents. Battre un joueur mieux classé rapporte plus, et l’écart de points compte aussi : une victoire écrasante pèse plus lourd qu’une victoire d’un cheveu.",
+    how: {
+      intro: [
+        "Comment classer des joueurs qui ne jouent pas tous ensemble, ni aussi souvent ? C’est tout l’intérêt du score ELO, inventé pour les échecs : il estime le niveau de chacun, partie après partie, selon les adversaires rencontrés.",
+        "Tout le monde démarre à 1000. À chaque partie, on prend des points aux joueurs que l’on bat, et on en cède à ceux qui nous battent.",
+      ],
+      rules: [
+        ["Battre plus fort que soi rapporte gros.", "Battre un joueur moins bien classé rapporte peu, car c’était attendu."],
+        ["Perdre contre plus fort coûte peu.", "Perdre contre un joueur moins bien classé coûte plus cher."],
+        ["Chaque place compte.", "Votre résultat est comparé à celui de chaque autre joueur. Finir deuxième sur cinq peut donc vous faire gagner des points."],
+        ["L’écart compte aussi.", "Une victoire écrasante pèse plus lourd qu’une victoire d’un cheveu."],
+        ["Vous avez raté une partie ?", "Votre score ne bouge pas quand vous ne jouez pas."],
+      ],
+      outro: "Chaque jeu a son propre classement : on peut être imbattable au UNO et débuter au Mah-jong. Au bout de quelques parties, un score n’est encore qu’une première estimation ; plus on joue, plus il devient fiable.",
+    },
     close: "Fermer",
     best: "Record",
     evolution: "Évolution du score ELO",
@@ -99,7 +112,20 @@ export const dictionaries = {
     recent: "Latest matches",
     more: "Show more",
     howTitle: "How does it work?",
-    how: "Everyone starts at 1000 in each game. A match counts as a series of duels between all the players at the table. Beating a higher-ranked player earns more, and the points gap matters too: a crushing win weighs more than a narrow one.",
+    how: {
+      intro: [
+        "How do you rank players who don’t all play together, or equally often? That’s what the ELO rating is for. Invented for chess, it estimates each player’s level, match after match, based on the opponents they face.",
+        "Everyone starts at 1000. In each match, you take points from the players you beat, and give some up to those who beat you.",
+      ],
+      rules: [
+        ["Beating a stronger player earns a lot.", "Beating a lower-ranked player earns little, because it was expected."],
+        ["Losing to a stronger player costs little.", "Losing to a lower-ranked player costs more."],
+        ["Every place counts.", "Your result is compared with each other player’s. So finishing second out of five can still earn you points."],
+        ["The gap matters too.", "A crushing win weighs more than a narrow one."],
+        ["Missed a match?", "Your rating doesn’t move when you don’t play."],
+      ],
+      outro: "Each game has its own ranking: you can be unbeatable at UNO and a beginner at Mah-jong. After only a few matches, a rating is still a rough guess; the more you play, the more reliable it gets.",
+    },
     close: "Close",
     best: "Best",
     evolution: "ELO rating over time",

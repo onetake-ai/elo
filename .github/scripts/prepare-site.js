@@ -1,5 +1,6 @@
-// Writes site/config.js from the API_URL secret, after checking that the relay answers there.
-const { writeFileSync } = require("node:fs");
+// Prepares site/ for publishing: writes config.js from the API_URL secret, after checking that
+// the relay answers there, and completes the link preview with the site address (SITE_URL).
+const { readFileSync, writeFileSync } = require("node:fs");
 
 function fail(message) {
   console.log(`::error::${message}`);
@@ -30,6 +31,18 @@ async function main() {
   }
   writeFileSync("site/config.js", `export const API_URL = ${JSON.stringify(origin)};\n`);
   console.log("The relay answers; config.js is ready.");
+
+  // Link previews need full addresses.
+  const site = (process.env.SITE_URL ?? "").replace(/^http:/, "https:").replace(/\/*$/, "/");
+  if (!URL.canParse(site)) fail("The GitHub Pages address could not be read.");
+  let count = 0;
+  const page = readFileSync("site/index.html", "utf8").replace(
+    /(property="og:(?:url|image)" content=")([^"]+)/g,
+    (_, start, path) => { count++; return start + new URL(path, site).href; },
+  );
+  if (count !== 2) fail("The link preview tags are missing from site/index.html.");
+  writeFileSync("site/index.html", page);
+  console.log("The link preview is ready.");
 }
 
 main();
