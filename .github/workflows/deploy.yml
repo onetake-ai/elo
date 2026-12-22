@@ -48,10 +48,14 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Write the relay address into the page
+      - name: Prepare the site
         env:
           API_URL: ${{ secrets.API_URL }}
-        run: node .github/scripts/write-config.js
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SITE_URL="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"
+          export SITE_URL
+          node .github/scripts/prepare-site.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

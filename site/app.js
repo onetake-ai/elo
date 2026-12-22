@@ -140,7 +140,7 @@ async function change(method, path, body, message) {
 function headerView() {
   const letters = [...t.title].map((letter, i) => `<span class="suit-${i % 4}">${letter}</span>`).join("");
   return `
-    <h1 class="logo" aria-label="${t.title}"><span aria-hidden="true">${letters}</span></h1>
+    <h1 class="logo"><a href="#" aria-label="${t.title}"><span aria-hidden="true">${letters}</span></a></h1>
     <nav>
       <button class="link" data-action="lang" lang="${lang === "fr" ? "en" : "fr"}">${t.switchTo}</button>
       ${isAdmin() ? `<a class="link" href="#">${t.back}</a>` : `<a class="link" href="#admin">${t.admin}</a>`}
@@ -555,6 +555,15 @@ document.addEventListener("click", (event) => {
 document.addEventListener("submit", (event) => {
   event.preventDefault();
   forms[event.target.dataset.form](new FormData(event.target));
+});
+
+// Number fields reject a leading "+", so "+19" is entered as "19".
+document.addEventListener("beforeinput", (event) => {
+  if (event.target.name !== "points" || !event.data) return;
+  const clean = event.data.trim().replace(/\+/g, "").replace(/−/g, "-");
+  if (clean === event.data) return;
+  event.preventDefault();
+  if (clean) document.execCommand("insertText", false, clean);
 });
 
 document.addEventListener("input", ({ target }) => {
