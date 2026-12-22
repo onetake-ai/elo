@@ -21,6 +21,7 @@ let token = store.get("token");
 let state = null;
 let boards = new Map();
 let loadError = null;
+let offline = false;
 let busy = false;
 let draft = null;
 let editing = null; // { kind: "player" | "game", id }
@@ -92,6 +93,7 @@ const errorText = (error) => t.errors[error.message] ?? t.errors.server;
 
 function setState(next) {
   state = next;
+  store.set("state", JSON.stringify(next));
   boards = new Map(state.games.map((game) => {
     const matches = state.matches.filter((m) => m.gameId === game.id);
     return [game.id, replay(matches, game.lowestWins)];
@@ -103,8 +105,13 @@ async function load() {
   render();
   try {
     setState(await api("GET", "/state"));
+    offline = false;
   } catch (error) {
-    loadError = error;
+    // Without a connection, show the last scores seen on this device.
+    const saved = error.message === "network" && !state && store.get("state");
+    if (saved) setState(JSON.parse(saved));
+    offline = error.message === "network" && Boolean(state);
+    if (!state) loadError = error;
   }
   render();
 }
@@ -405,7 +412,7 @@ function render() {
   else if (loadError) {
     view = `<div class="empty"><p>${errorText(loadError)}</p><button class="button" data-action="retry">${t.retry}</button></div>`;
   } else view = `<p class="empty">${t.loading}</p>`;
-  $("#main").innerHTML = view;
+  $("#main").innerHTML = (offline ? `<p class="offline">${t.offline}</p>` : "") + view;
 
   for (const details of document.querySelectorAll("details")) details.open = open.has(details.dataset.key);
   if (focused) document.getElementById(focused)?.focus();
@@ -570,5 +577,8 @@ addEventListener("hashchange", () => {
   render();
   scrollTo(0, 0);
 });
+
+addEventListener("online", load);
+navigator.serviceWorker?.register("sw.js").catch(() => { /* the site works without it */ });
 
 load();

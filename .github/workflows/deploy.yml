@@ -43,7 +43,9 @@ jobs:
       pages: write
       id-token: write
       contents: read
-    environment: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Write the relay address into the page
@@ -59,3 +61,4 @@ jobs:
         with:
           path: site
       - uses: actions/deploy-pages@v5
+        id: pages

@@ -99,6 +99,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .empty { padding: 2rem 1.25rem; text-align: center; color: var(--muted); }
 .empty .button { margin-top: 1rem; }
 
+.offline { background: var(--yellow); color: #2a2140; font-weight: 600; border-radius: 0.9rem; padding: 0.65rem 1.15rem; margin-bottom: 1.25rem; }
+
 /* Rank badges */
 .badge {
   flex: none; position: relative; display: grid; place-items: center;
