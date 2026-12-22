@@ -4,9 +4,11 @@ A public ELO leaderboard for board games, in French and English, with an admin a
 
 ## How it works
 
-- `site/` is the static page, served by GitHub Pages. It computes the ratings from the match history.
+- `site/` is a static web app (PWA) served by GitHub Pages: plain HTML, CSS and JavaScript, with no server and no build step. It computes the ratings from the match history, can be installed on a phone, and shows the last known scores offline.
 - `edge/script.js` is the Bunny Edge Script. It is the only part that talks to the database, and it checks the admin login.
 - Bunny Database stores players, games, matches and scores. Tables and the three starter games (UNO, Mah-jong, Carcassonne) are created on the first visit.
+
+`dev/` and `tests/` are development helpers. They use Node.js but are never deployed.
 
 No address, token or password is stored in this repository.
 
@@ -32,7 +34,7 @@ Do these steps in order, before the first deployment.
    | `ADMIN_USERNAME` | The shared admin username |
    | `ADMIN_PASSWORD` | The shared admin password; choose a long one |
 
-4. **Deploy.** Merge to `main`, or run the "Test and deploy" workflow by hand from the Actions tab.
+4. **Deploy.** Merge to `main`, or run the "Test and deploy" workflow by hand from the Actions tab. Never re-run an old "pages build and deployment" run: it would replace the site with this README.
 
 Changing the admin password or the database token signs every admin out.
 

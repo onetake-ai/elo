@@ -8,7 +8,7 @@ const port = Number(process.env.PORT ?? 8080);
 const root = join(import.meta.dirname, "../site");
 const types = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
-  ".svg": "image/svg+xml", ".woff2": "font/woff2",
+  ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2",
 };
 const { handle } = await startLocalRelay();
 
