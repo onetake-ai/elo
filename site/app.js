@@ -199,7 +199,13 @@ function publicView() {
   const games = visibleGames();
   return `
     ${games.length ? `<div class="boards">${games.map(boardView).join("")}</div>` : `<p class="empty">${t.noGames}</p>`}
-    <details class="how" data-key="how"><summary>${t.howTitle}</summary><p>${t.how}</p></details>`;
+    <details class="how" data-key="how"><summary>${t.howTitle}</summary>
+      <div class="how-text">
+        ${t.how.intro.map((text) => `<p>${text}</p>`).join("")}
+        <ul>${t.how.rules.map(([rule, why]) => `<li><strong>${rule}</strong> ${why}</li>`).join("")}</ul>
+        <p>${t.how.outro}</p>
+      </div>
+    </details>`;
 }
 
 function openPlayer(gameId, playerId) {

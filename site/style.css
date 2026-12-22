@@ -137,7 +137,9 @@ summary { padding: 0.85rem 1.15rem; font-weight: 600; }
 .round .pts { font-variant-numeric: tabular-nums; }
 .round .delta { text-align: right; }
 .how { background: var(--surface); border: 0; border-radius: 1.25rem; margin-top: 1.5rem; }
-.how p { padding: 0 1.15rem 1.15rem; max-width: 68ch; }
+.how-text { display: grid; gap: 0.85rem; padding: 0 1.15rem 1.25rem; max-width: 68ch; }
+.how-text ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+.how-text li::marker { color: var(--red); }
 
 /* Player dialog */
 dialog {
