@@ -1,0 +1,4 @@
+node_modules/
+site/config.js
+*.sqlite
+.DS_Store
